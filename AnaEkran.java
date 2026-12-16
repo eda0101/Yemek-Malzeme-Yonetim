@@ -5,7 +5,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
@@ -20,23 +20,45 @@ public class AnaEkran extends Application {
     @Override
     public void start(Stage stage) {
 
-        // Program açılırken bütün verileri yükle.
         verileriYukle();
 
-        Label baslik = new Label("YEMEK VE TARİF YÖNETİMİ");
-        baslik.setFont(new Font("Arial", 24));
+        // Üst başlık
+        Label logo = new Label("❧");
+        logo.setFont(Font.font("Georgia", 42));
+        logo.setStyle("-fx-text-fill: #71835B;");
 
-        Label aciklama = new Label(
-                "Tariflerinizi ve malzemelerinizi kolayca yönetin."
+        Label baslik = new Label("Yemek ve Tarif Yönetimi");
+        baslik.setFont(Font.font("Georgia", 30));
+        baslik.setStyle("-fx-text-fill: #40563A;");
+
+        Label altBaslik = new Label(
+                "Gelenekten gelen lezzetler, özenle yönetilen tarifler."
         );
+        altBaslik.setFont(Font.font("Arial", 14));
+        altBaslik.setStyle("-fx-text-fill: #827765;");
 
-        Button tarifButonu = new Button("Tarif İşlemleri");
-        Button malzemeButonu = new Button("Malzeme İşlemleri");
-        Button cikisButonu = new Button("Çıkış");
+        VBox baslikBolumu = new VBox(8, logo, baslik, altBaslik);
+        baslikBolumu.setAlignment(Pos.CENTER);
+        baslikBolumu.setPadding(new Insets(35, 20, 25, 20));
 
-        tarifButonu.setPrefWidth(220);
-        malzemeButonu.setPrefWidth(220);
-        cikisButonu.setPrefWidth(220);
+        // Tarif kartı
+        Label tarifIkon = new Label("♨");
+        tarifIkon.setFont(Font.font("Georgia", 38));
+        tarifIkon.setStyle("-fx-text-fill: #A66B43;");
+
+        Label tarifBaslik = new Label("Tarif İşlemleri");
+        tarifBaslik.setFont(Font.font("Georgia", 22));
+        tarifBaslik.setStyle("-fx-text-fill: #40563A;");
+
+        Label tarifAciklama = new Label(
+                "Tarif ekleyin, düzenleyin,\nsilin ve tariflerinizi sorgulayın."
+        );
+        tarifAciklama.setFont(Font.font("Arial", 13));
+        tarifAciklama.setStyle("-fx-text-fill: #827765;");
+        tarifAciklama.setAlignment(Pos.CENTER);
+
+        Button tarifButonu = new Button("Tarifleri Yönet");
+        butonStili(tarifButonu, "#647A50");
 
         tarifButonu.setOnAction(e -> {
             new TarifEkrani(
@@ -46,6 +68,37 @@ public class AnaEkran extends Application {
             ).goster();
         });
 
+        VBox tarifKarti = new VBox(
+                15,
+                tarifIkon,
+                tarifBaslik,
+                tarifAciklama,
+                tarifButonu
+        );
+
+        kartStili(tarifKarti);
+        tarifKarti.setAlignment(Pos.CENTER);
+        tarifKarti.setPrefWidth(300);
+
+        // Malzeme kartı
+        Label malzemeIkon = new Label("❋");
+        malzemeIkon.setFont(Font.font("Georgia", 38));
+        malzemeIkon.setStyle("-fx-text-fill: #A66B43;");
+
+        Label malzemeBaslik = new Label("Malzeme İşlemleri");
+        malzemeBaslik.setFont(Font.font("Georgia", 22));
+        malzemeBaslik.setStyle("-fx-text-fill: #40563A;");
+
+        Label malzemeAciklama = new Label(
+                "Malzeme ekleyin, düzenleyin,\nsilin ve kayıtlarınızı sorgulayın."
+        );
+        malzemeAciklama.setFont(Font.font("Arial", 13));
+        malzemeAciklama.setStyle("-fx-text-fill: #827765;");
+        malzemeAciklama.setAlignment(Pos.CENTER);
+
+        Button malzemeButonu = new Button("Malzemeleri Yönet");
+        butonStili(malzemeButonu, "#647A50");
+
         malzemeButonu.setOnAction(e -> {
             new MalzemeEkrani(
                     tarifListesi,
@@ -54,26 +107,132 @@ public class AnaEkran extends Application {
             ).goster();
         });
 
-        cikisButonu.setOnAction(e -> stage.close());
-
-        VBox anaDuzen = new VBox(20);
-
-        anaDuzen.setAlignment(Pos.CENTER);
-        anaDuzen.setPadding(new Insets(30));
-
-        anaDuzen.getChildren().addAll(
-                baslik,
-                aciklama,
-                tarifButonu,
-                malzemeButonu,
-                cikisButonu
+        VBox malzemeKarti = new VBox(
+                15,
+                malzemeIkon,
+                malzemeBaslik,
+                malzemeAciklama,
+                malzemeButonu
         );
 
-        Scene scene = new Scene(anaDuzen, 650, 450);
+        kartStili(malzemeKarti);
+        malzemeKarti.setAlignment(Pos.CENTER);
+        malzemeKarti.setPrefWidth(300);
+
+        HBox kartlar = new HBox(25, tarifKarti, malzemeKarti);
+        kartlar.setAlignment(Pos.CENTER);
+
+        // İstatistik bölümü
+        Label tarifSayisi = new Label(
+                "Toplam Tarif\n" + tarifListesi.boyut()
+        );
+
+        Label malzemeSayisi = new Label(
+                "Toplam Malzeme\n" + malzemeListesi.boyut()
+        );
+
+        istatistikStili(tarifSayisi);
+        istatistikStili(malzemeSayisi);
+
+        HBox istatistikler = new HBox(
+                20,
+                tarifSayisi,
+                malzemeSayisi
+        );
+
+        istatistikler.setAlignment(Pos.CENTER);
+
+        // Alt mesaj
+        Label altMesaj = new Label(
+                "Güzel tarifler, güzel sofralar...  ♡  Afiyet olsun!"
+        );
+
+        altMesaj.setFont(Font.font("Georgia", 16));
+        altMesaj.setStyle("-fx-text-fill: #A66B43;");
+        altMesaj.setPadding(new Insets(15));
+
+        // Çıkış
+        Button cikisButonu = new Button("Çıkış");
+        cikisButonu.setStyle(
+                "-fx-background-color: #B9785C;" +
+                "-fx-text-fill: white;" +
+                "-fx-font-size: 13px;" +
+                "-fx-background-radius: 20;" +
+                "-fx-padding: 9 30;" +
+                "-fx-cursor: hand;"
+        );
+
+        cikisButonu.setOnAction(e -> stage.close());
+
+        VBox altBolum = new VBox(10, altMesaj, cikisButonu);
+        altBolum.setAlignment(Pos.CENTER);
+        altBolum.setPadding(new Insets(15));
+
+        // Ana yerleşim
+        VBox anaDuzen = new VBox(
+                20,
+                baslikBolumu,
+                kartlar,
+                istatistikler,
+                altBolum
+        );
+
+        anaDuzen.setAlignment(Pos.CENTER);
+        anaDuzen.setPadding(new Insets(20));
+
+        anaDuzen.setStyle(
+                "-fx-background-color: #F7F3E9;"
+        );
+
+        Scene scene = new Scene(anaDuzen, 850, 700);
 
         stage.setTitle("Yemek ve Tarif Yönetim Sistemi");
+        stage.setMinWidth(750);
+        stage.setMinHeight(650);
         stage.setScene(scene);
         stage.show();
+    }
+
+    private void kartStili(VBox kart) {
+
+        kart.setPadding(new Insets(30));
+        kart.setStyle(
+                "-fx-background-color: #FFFDF7;" +
+                "-fx-background-radius: 22;" +
+                "-fx-border-color: #E5DDCB;" +
+                "-fx-border-radius: 22;" +
+                "-fx-border-width: 1;" +
+                "-fx-effect: dropshadow(gaussian, #D9D0BE, 12, 0.15, 0, 4);"
+        );
+    }
+
+    private void butonStili(Button buton, String renk) {
+
+        buton.setPrefWidth(210);
+        buton.setPrefHeight(43);
+
+        buton.setStyle(
+                "-fx-background-color: " + renk + ";" +
+                "-fx-text-fill: white;" +
+                "-fx-font-size: 14px;" +
+                "-fx-font-weight: bold;" +
+                "-fx-background-radius: 20;" +
+                "-fx-cursor: hand;"
+        );
+    }
+
+    private void istatistikStili(Label etiket) {
+
+        etiket.setFont(Font.font("Georgia", 17));
+        etiket.setAlignment(Pos.CENTER);
+        etiket.setPrefWidth(230);
+        etiket.setPadding(new Insets(20));
+
+        etiket.setStyle(
+                "-fx-background-color: #E8EBD9;" +
+                "-fx-text-fill: #40563A;" +
+                "-fx-background-radius: 18;"
+        );
     }
 
     private void verileriYukle() {
@@ -127,4 +286,5 @@ public class AnaEkran extends Application {
         launch(args);
     }
 }
+
 

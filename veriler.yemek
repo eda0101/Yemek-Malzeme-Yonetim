@@ -1,7 +1,16 @@
 T;2;Baklava;Tatli;60;Yufka,Fistik,Serbet
 T;1;Menemen;Kahvalti;15;Yumurta,Domates,Biber
-T;3;sarma;yemek;30;pirinç,salça,pulbiber , yağ,karabiber
 T;4;Mercimek Çorbası;Çorba;30;Mercimek,su,tuz
+T;3;sarma;yemek;30;pirinç,salça,pulbiber , yağ,karabiber
+T;5;Sebze Çorbası;Çorba;30;Havuç, Kabak,Patates,yağ,tuz,karabiber,kereviz
+M;11;brokoli;2.0;1
 M;1;Domates;2.0;Adet
+M;4;Havuç;1.0;Adet
+M;5;Kabak;1.0;Adet
+M;9;karabiber;1.0;Adet
+M;10;kereviz;1.0;Adet
+M;6;Patates;1.0;Adet
+M;8;Tuz;1.0;10
 M;3;Un;1.0;Kg
+M;7;yağ;1.0;Adet
 M;2;Yumurta;6.0;Adet

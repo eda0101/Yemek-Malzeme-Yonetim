@@ -43,6 +43,36 @@ public class MalzemeListesi {
         return null;
     }
 
+    // Malzemeyi adına göre bulur.
+    public Malzeme adaGoreAra(String ad) {
+        Dugum gecici = bas;
+
+        while (gecici != null) {
+            if (gecici.veri.getAd().equalsIgnoreCase(ad.trim())) {
+                return gecici.veri;
+            }
+            gecici = gecici.sonraki;
+        }
+
+        return null;
+    }
+
+    // Kullanılmamış yeni bir ID bulur.
+    public int yeniIdBul() {
+        int enBuyukId = 0;
+        Dugum gecici = bas;
+
+        while (gecici != null) {
+            if (gecici.veri.getId() > enBuyukId) {
+                enBuyukId = gecici.veri.getId();
+            }
+
+            gecici = gecici.sonraki;
+        }
+
+        return enBuyukId + 1;
+    }
+
     public boolean sil(int id) {
         if (bas == null) {
             return false;
@@ -60,6 +90,7 @@ public class MalzemeListesi {
                 gecici.sonraki = gecici.sonraki.sonraki;
                 return true;
             }
+
             gecici = gecici.sonraki;
         }
 
@@ -91,6 +122,7 @@ public class MalzemeListesi {
     public void sirala() {
         for (Dugum i = bas; i != null; i = i.sonraki) {
             for (Dugum j = i.sonraki; j != null; j = j.sonraki) {
+
                 if (i.veri.getAd().compareToIgnoreCase(
                         j.veri.getAd()) > 0) {
 
@@ -125,4 +157,3 @@ public class MalzemeListesi {
         return veriler;
     }
 }
-
