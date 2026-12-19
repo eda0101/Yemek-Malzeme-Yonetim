@@ -26,6 +26,8 @@ public class AnaEkran extends Application {
 
         // Örnek tarifleri ekle
         OrnekTarifler.ekle(tarifListesi);
+        
+        OrnekMalzemeler.ekle(malzemeListesi);
 
         // Tarifleri ve malzemeleri birlikte kaydet
         verileriKaydet();
