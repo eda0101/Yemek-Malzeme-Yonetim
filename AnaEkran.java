@@ -9,6 +9,8 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
+import java.util.ArrayList;
+
 public class AnaEkran extends Application {
 
     private TarifListesi tarifListesi = new TarifListesi();
@@ -22,7 +24,12 @@ public class AnaEkran extends Application {
 
         verileriYukle();
 
-        // Üst başlık
+        // Örnek tarifleri ekle
+        OrnekTarifler.ekle(tarifListesi);
+
+        // Tarifleri ve malzemeleri birlikte kaydet
+        verileriKaydet();
+
         Label logo = new Label("❧");
         logo.setFont(Font.font("Georgia", 42));
         logo.setStyle("-fx-text-fill: #71835B;");
@@ -41,7 +48,6 @@ public class AnaEkran extends Application {
         baslikBolumu.setAlignment(Pos.CENTER);
         baslikBolumu.setPadding(new Insets(35, 20, 25, 20));
 
-        // Tarif kartı
         Label tarifIkon = new Label("♨");
         tarifIkon.setFont(Font.font("Georgia", 38));
         tarifIkon.setStyle("-fx-text-fill: #A66B43;");
@@ -80,7 +86,6 @@ public class AnaEkran extends Application {
         tarifKarti.setAlignment(Pos.CENTER);
         tarifKarti.setPrefWidth(300);
 
-        // Malzeme kartı
         Label malzemeIkon = new Label("❋");
         malzemeIkon.setFont(Font.font("Georgia", 38));
         malzemeIkon.setStyle("-fx-text-fill: #A66B43;");
@@ -122,7 +127,6 @@ public class AnaEkran extends Application {
         HBox kartlar = new HBox(25, tarifKarti, malzemeKarti);
         kartlar.setAlignment(Pos.CENTER);
 
-        // İstatistik bölümü
         Label tarifSayisi = new Label(
                 "Toplam Tarif\n" + tarifListesi.boyut()
         );
@@ -142,7 +146,6 @@ public class AnaEkran extends Application {
 
         istatistikler.setAlignment(Pos.CENTER);
 
-        // Alt mesaj
         Label altMesaj = new Label(
                 "Güzel tarifler, güzel sofralar...  ♡  Afiyet olsun!"
         );
@@ -151,7 +154,6 @@ public class AnaEkran extends Application {
         altMesaj.setStyle("-fx-text-fill: #A66B43;");
         altMesaj.setPadding(new Insets(15));
 
-        // Çıkış
         Button cikisButonu = new Button("Çıkış");
         cikisButonu.setStyle(
                 "-fx-background-color: #B9785C;" +
@@ -168,7 +170,6 @@ public class AnaEkran extends Application {
         altBolum.setAlignment(Pos.CENTER);
         altBolum.setPadding(new Insets(15));
 
-        // Ana yerleşim
         VBox anaDuzen = new VBox(
                 20,
                 baslikBolumu,
@@ -179,10 +180,7 @@ public class AnaEkran extends Application {
 
         anaDuzen.setAlignment(Pos.CENTER);
         anaDuzen.setPadding(new Insets(20));
-
-        anaDuzen.setStyle(
-                "-fx-background-color: #F7F3E9;"
-        );
+        anaDuzen.setStyle("-fx-background-color: #F7F3E9;");
 
         Scene scene = new Scene(anaDuzen, 850, 700);
 
@@ -193,8 +191,18 @@ public class AnaEkran extends Application {
         stage.show();
     }
 
-    private void kartStili(VBox kart) {
+    // BÜTÜN VERİLERİ KAYDET
+    private void verileriKaydet() {
 
+        ArrayList<String> kayitlar = new ArrayList<>();
+
+        kayitlar.addAll(tarifListesi.satirlariGetir());
+        kayitlar.addAll(malzemeListesi.satirlariGetir());
+
+        dosya.dosyayaYaz(kayitlar);
+    }
+
+    private void kartStili(VBox kart) {
         kart.setPadding(new Insets(30));
         kart.setStyle(
                 "-fx-background-color: #FFFDF7;" +
@@ -207,10 +215,8 @@ public class AnaEkran extends Application {
     }
 
     private void butonStili(Button buton, String renk) {
-
         buton.setPrefWidth(210);
         buton.setPrefHeight(43);
-
         buton.setStyle(
                 "-fx-background-color: " + renk + ";" +
                 "-fx-text-fill: white;" +
@@ -222,12 +228,10 @@ public class AnaEkran extends Application {
     }
 
     private void istatistikStili(Label etiket) {
-
         etiket.setFont(Font.font("Georgia", 17));
         etiket.setAlignment(Pos.CENTER);
         etiket.setPrefWidth(230);
         etiket.setPadding(new Insets(20));
-
         etiket.setStyle(
                 "-fx-background-color: #E8EBD9;" +
                 "-fx-text-fill: #40563A;" +
@@ -235,28 +239,80 @@ public class AnaEkran extends Application {
         );
     }
 
+    // DOSYADAKİ VERİLERİ YÜKLE
     private void verileriYukle() {
 
         for (String satir : dosya.dosyadanOku()) {
 
-            String[] bilgiler = satir.split(";", 6);
+            String[] bilgiler = satir.split(";", -1);
 
             try {
 
-                if (bilgiler.length == 6
+                // TARİF BİLGİLERİ
+                if (bilgiler.length >= 6
                         && bilgiler[0].equals("T")) {
 
+                    int id = Integer.parseInt(bilgiler[1]);
+                    String ad = bilgiler[2];
+                    String kategori = bilgiler[3];
+                    int sure = Integer.parseInt(bilgiler[4]);
+                    String malzemeler = bilgiler[5];
+
+                    String yapilis = "";
+                    String gorselYolu = "";
+
+                    if (bilgiler.length >= 8) {
+                        yapilis = bilgiler[6];
+                        gorselYolu = bilgiler[7];
+                    }
+
                     Tarif tarif = new Tarif(
-                            Integer.parseInt(bilgiler[1]),
-                            bilgiler[2],
-                            bilgiler[3],
-                            Integer.parseInt(bilgiler[4]),
-                            bilgiler[5]
+                            id,
+                            ad,
+                            kategori,
+                            sure,
+                            malzemeler,
+                            yapilis,
+                            gorselYolu
                     );
 
                     tarifListesi.ekle(tarif);
+                }
 
-                } else if (bilgiler.length == 5
+                // KİŞİ SAYISI
+                else if (bilgiler.length == 3
+                        && bilgiler[0].equals("K")) {
+
+                    int id = Integer.parseInt(bilgiler[1]);
+                    int kisiSayisi = Integer.parseInt(bilgiler[2]);
+
+                    Tarif tarif = tarifListesi.ara(id);
+
+                    if (tarif != null) {
+                        tarif.setKisiSayisi(kisiSayisi);
+                    }
+                }
+
+                // TARİF MALZEMELERİ
+                else if (bilgiler.length == 5
+                        && bilgiler[0].equals("I")) {
+
+                    int id = Integer.parseInt(bilgiler[1]);
+                    String ad = bilgiler[2];
+                    double miktar = Double.parseDouble(bilgiler[3]);
+                    String birim = bilgiler[4];
+
+                    Tarif tarif = tarifListesi.ara(id);
+
+                    if (tarif != null) {
+                        tarif.getTarifMalzemeleri().add(
+                                new TarifMalzemesi(ad, miktar, birim)
+                        );
+                    }
+                }
+
+                // STOK MALZEMELERİ
+                else if (bilgiler.length == 5
                         && bilgiler[0].equals("M")) {
 
                     Malzeme malzeme = new Malzeme(
@@ -286,5 +342,3 @@ public class AnaEkran extends Application {
         launch(args);
     }
 }
-
-

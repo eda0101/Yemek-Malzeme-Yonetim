@@ -1,4 +1,6 @@
 
+import java.util.ArrayList;
+
 public class TarifListesi {
 
     private static class Dugum {
@@ -43,6 +45,19 @@ public class TarifListesi {
         return null;
     }
 
+    public Tarif adaGoreAra(String ad) {
+        Dugum gecici = bas;
+
+        while (gecici != null) {
+            if (gecici.veri.getAd().equalsIgnoreCase(ad.trim())) {
+                return gecici.veri;
+            }
+            gecici = gecici.sonraki;
+        }
+
+        return null;
+    }
+
     public boolean sil(int id) {
         if (bas == null) {
             return false;
@@ -53,14 +68,17 @@ public class TarifListesi {
             return true;
         }
 
-        Dugum gecici = bas;
+        Dugum onceki = bas;
+        Dugum simdiki = bas.sonraki;
 
-        while (gecici.sonraki != null) {
-            if (gecici.sonraki.veri.getId() == id) {
-                gecici.sonraki = gecici.sonraki.sonraki;
+        while (simdiki != null) {
+            if (simdiki.veri.getId() == id) {
+                onceki.sonraki = simdiki.sonraki;
                 return true;
             }
-            gecici = gecici.sonraki;
+
+            onceki = simdiki;
+            simdiki = simdiki.sonraki;
         }
 
         return false;
@@ -73,7 +91,14 @@ public class TarifListesi {
             eski.setAd(yeni.getAd());
             eski.setKategori(yeni.getKategori());
             eski.setSureDk(yeni.getSureDk());
+            eski.setKisiSayisi(yeni.getKisiSayisi());
             eski.setMalzemeler(yeni.getMalzemeler());
+            eski.setYapilis(yeni.getYapilis());
+            eski.setGorselYolu(yeni.getGorselYolu());
+
+            eski.setTarifMalzemeleri(
+                new ArrayList<>(yeni.getTarifMalzemeleri())
+            );
         }
     }
 
@@ -90,14 +115,16 @@ public class TarifListesi {
     }
 
     public void sirala() {
+        if (bas == null || bas.sonraki == null) {
+            return;
+        }
+
         for (Dugum i = bas; i != null; i = i.sonraki) {
             for (Dugum j = i.sonraki; j != null; j = j.sonraki) {
-                if (i.veri.getAd().compareToIgnoreCase(
-                        j.veri.getAd()) > 0) {
-
-                    Tarif temp = i.veri;
+                if (i.veri.getAd().compareToIgnoreCase(j.veri.getAd()) > 0) {
+                    Tarif gecici = i.veri;
                     i.veri = j.veri;
-                    j.veri = temp;
+                    j.veri = gecici;
                 }
             }
         }
@@ -112,18 +139,41 @@ public class TarifListesi {
         }
     }
 
-    public java.util.ArrayList<String> satirlariGetir() {
-        java.util.ArrayList<String> veriler =
-                new java.util.ArrayList<>();
+    // TARİFLERİ VE TARİF MALZEMELERİNİ DOSYAYA HAZIRLAMA
+    public ArrayList<String> satirlariGetir() {
+
+        ArrayList<String> satirlar = new ArrayList<>();
 
         Dugum gecici = bas;
 
         while (gecici != null) {
-            veriler.add("T;" + gecici.veri.satirYap());
+
+            Tarif tarif = gecici.veri;
+
+            // Tarif bilgileri
+            satirlar.add("T;" + tarif.satirYap());
+
+            // Kişi sayısı
+            satirlar.add(
+                "K;" + tarif.getId() + ";" + tarif.getKisiSayisi()
+            );
+
+            // Tarifin ayrı ayrı malzemeleri
+            for (TarifMalzemesi malzeme :
+                    tarif.getTarifMalzemeleri()) {
+
+                satirlar.add(
+                    "I;" + tarif.getId() + ";" +
+                    malzeme.getAd() + ";" +
+                    malzeme.getMiktar() + ";" +
+                    malzeme.getBirim()
+                );
+            }
+
             gecici = gecici.sonraki;
         }
 
-        return veriler;
+        return satirlar;
     }
 }
 

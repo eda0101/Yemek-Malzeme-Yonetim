@@ -9,7 +9,7 @@ public class Main {
         DosyaYonetimi dosya =
                 new DosyaYonetimi("veriler.yemek");
 
-        // Dosyadan verileri oku
+        // Dosyadaki verileri yükle
         for (String satir : dosya.dosyadanOku()) {
 
             String[] bilgiler = satir.split(";", 6);
@@ -47,30 +47,21 @@ public class Main {
             }
         }
 
-        // Tarifleri sırala
         tarifListesi.sirala();
-
-        // Malzemeleri sırala
         malzemeListesi.sirala();
 
-        // Listeleri ekrana yazdır
-        System.out.println("TARİFLER:");
-        tarifListesi.yazdir();
-        System.out.println("Toplam tarif: " + tarifListesi.boyut());
+        System.out.println("Veriler yüklendi.");
+        
+        // JavaFX ekranını başlat
+        javafx.application.Platform.startup(() -> {
 
-        System.out.println("\nMALZEMELER:");
-        malzemeListesi.yazdir();
-        System.out.println("Toplam malzeme: " + malzemeListesi.boyut());
+            TarifEkrani ekran = new TarifEkrani(
+                    tarifListesi,
+                    malzemeListesi,
+                    dosya
+            );
 
-        // Bütün verileri tek listede birleştir
-        java.util.ArrayList<String> tumVeriler =
-                new java.util.ArrayList<>();
-
-        tumVeriler.addAll(tarifListesi.satirlariGetir());
-        tumVeriler.addAll(malzemeListesi.satirlariGetir());
-
-        // Dosyaya kaydet
-        dosya.dosyayaYaz(tumVeriler);
+            ekran.goster();
+        });
     }
 }
-

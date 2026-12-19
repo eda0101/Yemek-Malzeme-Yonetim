@@ -1,5 +1,7 @@
+
 import java.io.*;
 import java.util.ArrayList;
+import java.nio.charset.StandardCharsets;
 
 public class DosyaYonetimi {
 
@@ -9,17 +11,35 @@ public class DosyaYonetimi {
         this.dosyaAdi = dosyaAdi;
     }
 
-    // Dosyadaki verileri okur
+    // DOSYADAKİ VERİLERİ OKUMA
     public ArrayList<String> dosyadanOku() {
+
         ArrayList<String> veriler = new ArrayList<>();
 
+        File dosya = new File(dosyaAdi);
+
+        if (!dosya.exists()) {
+            try {
+                dosya.createNewFile();
+                System.out.println("Yeni veri dosyası oluşturuldu.");
+            } catch (IOException e) {
+                System.out.println("Dosya oluşturulamadı: " + e.getMessage());
+            }
+
+            return veriler;
+        }
+
         try (BufferedReader okuyucu = new BufferedReader(
-                new FileReader(dosyaAdi))) {
+                new InputStreamReader(
+                        new FileInputStream(dosya),
+                        StandardCharsets.UTF_8))) {
 
             String satir;
 
             while ((satir = okuyucu.readLine()) != null) {
-                veriler.add(satir);
+                if (!satir.trim().isEmpty()) {
+                    veriler.add(satir);
+                }
             }
 
         } catch (IOException e) {
@@ -29,11 +49,13 @@ public class DosyaYonetimi {
         return veriler;
     }
 
-    // Verileri dosyaya kaydeder
+    // VERİLERİ DOSYAYA KAYDETME
     public void dosyayaYaz(ArrayList<String> veriler) {
 
         try (BufferedWriter yazici = new BufferedWriter(
-                new FileWriter(dosyaAdi))) {
+                new OutputStreamWriter(
+                        new FileOutputStream(dosyaAdi),
+                        StandardCharsets.UTF_8))) {
 
             for (String veri : veriler) {
                 yazici.write(veri);

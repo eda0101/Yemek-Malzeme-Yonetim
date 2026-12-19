@@ -47,6 +47,24 @@ public class MalzemeEkrani {
         Stage pencere = new Stage();
         pencere.setTitle("Malzeme İşlemleri");
 
+        // ANA MENÜYE DÖNÜŞ BUTONU
+        Button geriButonu = new Button("← Ana Menüye Dön");
+
+        geriButonu.setStyle(
+            "-fx-background-color: #A66B43;" +
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 12px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-background-radius: 9;" +
+            "-fx-padding: 10 15;" +
+            "-fx-cursor: hand;"
+        );
+
+        geriButonu.setOnAction(e -> pencere.close());
+
+        HBox ustSatir = new HBox(geriButonu);
+        ustSatir.setAlignment(Pos.CENTER_LEFT);
+
         idAlani.setPromptText("Malzeme ID");
         adAlani.setPromptText("Malzeme adı");
         miktarAlani.setPromptText("Miktar");
@@ -67,12 +85,6 @@ public class MalzemeEkrani {
                 "-fx-font-size: 13px;"
             );
         }
-
-        idAlani.setPromptText("Malzeme ID");
-        adAlani.setPromptText("Malzeme adı");
-        miktarAlani.setPromptText("Miktar");
-        birimAlani.setPromptText("Birim (Kg, Adet, Litre...)");
-        aramaAlani.setPromptText("ID veya malzeme adına göre ara");
 
         Button ekleButonu = new Button("Malzeme Ekle");
         Button guncelleButonu = new Button("Güncelle");
@@ -253,6 +265,7 @@ public class MalzemeEkrani {
         );
 
         VBox duzen = new VBox(16,
+                ustSatir,
                 baslikKutusu,
                 bilgiKarti,
                 aramaKarti,

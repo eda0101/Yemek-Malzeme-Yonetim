@@ -1,16 +1,121 @@
-T;2;Baklava;Tatli;60;Yufka,Fistik,Serbet
-T;1;Menemen;Kahvalti;15;Yumurta,Domates,Biber
-T;4;Mercimek Çorbası;Çorba;30;Mercimek,su,tuz
-T;3;sarma;yemek;30;pirinç,salça,pulbiber , yağ,karabiber
-T;5;Sebze Çorbası;Çorba;30;Havuç, Kabak,Patates,yağ,tuz,karabiber,kereviz
-M;11;brokoli;2.0;1
-M;1;Domates;2.0;Adet
-M;4;Havuç;1.0;Adet
-M;5;Kabak;1.0;Adet
-M;9;karabiber;1.0;Adet
-M;10;kereviz;1.0;Adet
-M;6;Patates;1.0;Adet
-M;8;Tuz;1.0;10
-M;3;Un;1.0;Kg
-M;7;yağ;1.0;Adet
-M;2;Yumurta;6.0;Adet
+T;5;Baklava;Tatlı;60;Yufka,Fıstık,Şerbet;Yufkaları tepsiye diz. Aralarına fıstık ekle. Dilimleyip fırında pişir. Soğuyan şerbeti üzerine dök.;file:/C:/Users/Delll/Pictures/Screenshots/Ekran%20görüntüsü%202026-12-19%20192256.png
+K;5;2
+T;117;Brokoli Çorbası;Çorba;30;;Brokolileri haşla. Blenderdan geçirip baharatlandır.;
+K;117;2
+T;132;Brownie;Tatlı;35;;Çikolatalı hamuru hazırla. Fırında kontrollü pişir.;
+K;132;2
+T;148;Bulgur Salatası;Salata;25;;Bulguru şişir. Yeşillik ve baharatlarla karıştır.;
+K;148;2
+T;113;Domates Çorbası;Çorba;25;;Domatesleri pişir. Un ve su ekleyerek kıvam ver.;
+K;113;2
+T;118;Düğün Çorbası;Çorba;45;;Et suyunu hazırla. Terbiyesini ekleyerek pişir.;
+K;118;2
+T;136;Elmalı Kurabiye;Tatlı;40;;Elmalı iç harcı hazırla. Hamura koyup fırında pişir.;
+K;136;2
+T;124;Etli Nohut;Ana Yemek;60;;Nohut ve eti soğanlı salçalı karışımla pişir.;
+K;124;2
+T;110;Ezogelin Çorbası;Çorba;40;;Mercimek, bulgur ve pirinci pişir. Baharatlarla tatlandır.;
+K;110;2
+T;127;Fırında Tavuk;Ana Yemek;60;;Tavukları baharatla. Sebzelerle fırında pişir.;
+K;127;2
+T;109;Fransız Tostu;Kahvaltı;15;;Ekmekleri yumurtalı süt karışımına batırıp tavada pişir.;
+K;109;2
+T;144;Gavurdağı Salatası;Salata;20;;Domates ve sebzeleri küçük doğra. Ceviz ve sos ekle.;
+K;144;2
+T;123;İmam Bayıldı;Ana Yemek;50;;Patlıcanları soğanlı domatesli harçla doldurup pişir.;
+K;123;2
+T;133;İrmik Helvası;Tatlı;30;;İrmiği tereyağında kavur. Şerbetini ekleyip dinlendir.;
+K;133;2
+T;122;İçli Köfte;Ana Yemek;60;;Bulgurlu dış harcı hazırla. İç harçla doldurup pişir.;
+K;122;2
+T;119;Karnıyarık;Ana Yemek;60;;Patlıcanları hazırla. Kıymalı harçla doldurup fırında pişir.;
+K;119;2
+T;131;Kazandibi;Tatlı;45;;Sütlü tatlı karışımını pişir. Altını hafifçe kızart.;
+K;131;2
+T;104;Kaşarlı Tost;Kahvaltı;10;;Ekmeklerin arasına kaşar koy ve tost makinesinde pişir.;
+K;104;2
+T;141;Kısır;Salata;30;;Bulguru sıcak suyla şişir. Salça ve yeşillikleri ekle.;
+K;141;2
+T;125;Kıymalı Makarna;Ana Yemek;25;;Makarnayı haşla. Kıymalı sos hazırlayıp birleştir.;
+K;125;2
+T;102;Krep;Kahvaltı;20;;Un, süt ve yumurtayı karıştır. Tavada ince şekilde pişir.;
+K;102;2
+T;120;Kuru Fasulye;Ana Yemek;60;;Fasulyeleri haşla. Salçalı soğanlı karışımla pişir.;
+K;120;2
+T;142;Makarna Salatası;Salata;25;;Makarnayı haşla. Sebzeler ve yoğurtla karıştır.;
+K;142;2
+T;116;Mantar Çorbası;Çorba;30;;Mantarları pişir. Sütlü karışımı ekleyip kıvam alana kadar pişir.;
+K;116;2
+T;1;Menemen;Kahvalti;15;Yumurta,Domates,Biber;Domatesleri ve biberleri doğra. Tavada pişir. Yumurtaları ekle ve karıştırarak pişir.;file:/C:/Users/Delll/Pictures/Screenshots/Ekran%20görüntüsü%202026-12-19%20192229.png
+K;1;2
+T;108;Menemenli Ekmek;Kahvaltı;15;;Menemeni hazırla ve kızarmış ekmekle servis et.;
+K;108;2
+T;128;Mercimek Köftesi;Ana Yemek;40;;Mercimeği haşla. Bulgur ve baharatlarla yoğur.;
+K;128;2
+T;3;Mercimek Çorbası;Corba;40;Kirmizi Mercimek,Soğan,Havuç;Soğanı doğra ve kavur. Mercimek ile havucu ekle. Su ilave edip pişir. Blenderdan geçir.;file:/C:/Users/Delll/Pictures/Screenshots/Ekran%20görüntüsü%202026-12-19%20192353.png
+K;3;2
+T;140;Mevsim Salata;Salata;15;;Mevsim yeşilliklerini doğra. Sosunu ekleyip karıştır.;
+K;140;2
+T;137;Mozaik Pasta;Tatlı;25;;Bisküvileri kakaolu karışımla birleştir. Soğutarak dinlendir.;
+K;137;2
+T;134;Muhallebi;Tatlı;25;;Süt, şeker ve nişastayı karıştırarak pişir.;
+K;134;2
+T;103;Pankek;Kahvaltı;20;;Malzemeleri karıştır. Küçük parçalar halinde tavada pişir.;
+K;103;2
+T;106;Patates Kızartması;Kahvaltı;20;;Patatesleri doğra ve uygun şekilde kızart.;
+K;106;2
+T;143;Patates Salatası;Salata;30;;Patatesleri haşla. Soğan ve yeşilliklerle karıştır.;
+K;143;2
+T;101;Patatesli Omlet;Kahvaltı;20;;Patatesleri küçük doğra. Tavada pişirip yumurtaları ekle.;
+K;101;2
+T;100;Peynirli Omlet;Kahvaltı;10;;Yumurtaları çırp. Peyniri ekle ve tavada pişir.;
+K;100;2
+T;130;Revani;Tatlı;45;;Revani hamurunu hazırla. Fırında pişirip şerbet dök.;
+K;130;2
+T;146;Roka Salatası;Salata;10;;Rokayı yıka. Limon ve zeytinyağıyla karıştır.;
+K;146;2
+T;105;Sahanda Yumurta;Kahvaltı;10;;Tereyağını erit. Yumurtaları kırıp pişir.;
+K;105;2
+T;4;Sarma;Ana Yemek;60;Asma Yaprağı,Pirinç,Soğan;Soğanı doğra ve pirinçle karıştır. Baharatları ekle. Harcı yapraklara sar. Tencereye dizip pişir.;file:/C:/Users/Delll/Pictures/Screenshots/Ekran%20görüntüsü%202026-12-19%20192413.png
+K;4;2
+T;2;Sebze Çorbası;Corba;35;Patates,Havuç,Kabak;Sebzeleri doğra. Tencereye alıp su ekle. Sebzeler yumuşayana kadar pişir ve blenderdan geçir.;file:/C:/Users/Delll/Pictures/Screenshots/Ekran%20görüntüsü%202026-12-19%20192433.png
+K;2;2
+T;126;Sebzeli Pilav;Ana Yemek;30;;Sebzeleri kavur. Pirinç ve su ekleyerek pişir.;
+K;126;2
+T;107;Sucuklu Yumurta;Kahvaltı;15;;Sucukları tavada pişir. Üzerine yumurtaları kır.;
+K;107;2
+T;129;Sütlaç;Tatlı;40;;Pirinçleri haşla. Süt ve şeker ekleyip pişir.;
+K;129;2
+T;112;Tarhana Çorbası;Çorba;30;;Tarhanayı suyla aç. Salçalı karışımla pişir.;
+K;112;2
+T;121;Tavuk Sote;Ana Yemek;35;;Tavuk ve sebzeleri doğra. Tavada birlikte pişir.;
+K;121;2
+T;114;Tavuk Suyu Çorbası;Çorba;40;;Tavuğu haşla. Didikleyip suyuyla birlikte pişir.;
+K;114;2
+T;145;Ton Balıklı Salata;Salata;15;;Yeşillikleri doğra. Ton balığı ve limon ekle.;
+K;145;2
+T;135;Un Helvası;Tatlı;30;;Unu tereyağında kavur. Şerbetini ekleyip karıştır.;
+K;135;2
+T;111;Yayla Çorbası;Çorba;35;;Pirinci haşla. Yoğurtlu karışımı ekleyip pişir.;
+K;111;2
+T;147;Yoğurtlu Havuç Salatası;Salata;20;;Havuçları rendeleyip pişir. Soğuyunca yoğurtla karıştır.;
+K;147;2
+T;139;Çoban Salata;Salata;15;;Domates, salatalık ve biberi doğra. Limonla tatlandır.;
+K;139;2
+T;115;Şehriye Çorbası;Çorba;25;;Salçayı kavur. Şehriye ve su ekleyip pişir.;
+K;115;2
+T;138;Şekerpare;Tatlı;40;;Hamuru şekillendir. Fırında pişirip şerbetle buluştur.;
+K;138;2
+M;7;Asma Yaprağı;1.0;Adet
+M;3;Biber;1.0;Adet
+M;2;Domates;1.0;Adet
+M;12;Fıstık;1.0;Adet
+M;6;Havuç;1.0;Adet
+M;10;Kabak;1.0;Adet
+M;4;Kirmizi Mercimek;1.0;Adet
+M;9;Patates;1.0;Adet
+M;8;Pirinç;1.0;Adet
+M;5;Soğan;1.0;Adet
+M;11;Yufka;1.0;Adet
+M;1;Yumurta;1.0;Adet
+M;13;Şerbet;1.0;Adet
