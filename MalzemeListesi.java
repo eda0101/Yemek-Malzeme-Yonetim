@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 
 public class MalzemeListesi {
 
@@ -122,10 +123,14 @@ public class MalzemeListesi {
     public void sirala() {
         for (Dugum i = bas; i != null; i = i.sonraki) {
             for (Dugum j = i.sonraki; j != null; j = j.sonraki) {
+                if (i.veri == null || j.veri == null) {
+                    continue;
+                }
 
-                if (i.veri.getAd().compareToIgnoreCase(
-                        j.veri.getAd()) > 0) {
+                String adI = i.veri.getAd() == null ? "" : i.veri.getAd();
+                String adJ = j.veri.getAd() == null ? "" : j.veri.getAd();
 
+                if (adI.compareToIgnoreCase(adJ) > 0) {
                     Malzeme temp = i.veri;
                     i.veri = j.veri;
                     j.veri = temp;
@@ -143,9 +148,8 @@ public class MalzemeListesi {
         }
     }
 
-    public java.util.ArrayList<String> satirlariGetir() {
-        java.util.ArrayList<String> veriler =
-                new java.util.ArrayList<>();
+    public ArrayList<String> satirlariGetir() {
+        ArrayList<String> veriler = new ArrayList<>();
 
         Dugum gecici = bas;
 
