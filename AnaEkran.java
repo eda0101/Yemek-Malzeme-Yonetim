@@ -22,14 +22,19 @@ public class AnaEkran extends Application {
     @Override
     public void start(Stage stage) {
 
+        // Önce kayıtlı verileri yükle
         verileriYukle();
 
         // Örnek tarifleri ekle
         OrnekTarifler.ekle(tarifListesi);
-        
+
+        // Daha önce eklenmiş tariflerin boş malzemelerini güncelle
+        OrnekTarifler.malzemeleriGuncelle(tarifListesi);
+
+        // Örnek malzemeleri ekle
         OrnekMalzemeler.ekle(malzemeListesi);
 
-        // Tarifleri ve malzemeleri birlikte kaydet
+        // Güncel tarifleri ve malzemeleri kaydet
         verileriKaydet();
 
         Label logo = new Label("❧");
@@ -344,3 +349,4 @@ public class AnaEkran extends Application {
         launch(args);
     }
 }
+
